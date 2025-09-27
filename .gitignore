@@ -1,3 +1,6 @@
+# Nix Flake
+.direnv
+
 # Custom
 generated/
 images/
