@@ -46,7 +46,7 @@ def take_input(messages):
 
 def run():
     with open(os.path.join(file_dir, 'preferences.json'), 'r', encoding='utf-8') as f:
-        prefs = json.loads(f.read())
+        prefs = json.load(f)
 
     if not os.path.isdir(prefs['dir']):
         os.mkdir(prefs['dir'])
