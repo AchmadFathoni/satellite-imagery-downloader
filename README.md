@@ -9,6 +9,24 @@ You can find a Rust implementation [here](https://github.com/LeviLovie/satellite
 ![](img/img_1.png)
 <nobr><sup><sup>© 2023 Google</sup></sup></nobr>
 
+## This fork special feature
+* Batch download, put `batch` in preferences.json with path of csv file such as
+```
+latitude,longitude,zoom,name
+40.7128,-74.0060,19,alpha
+```
+The `name` column is for the image file name. In this batch mode we only specify the coordinate of the center and we take the square image with side length of `size` in meter form preferences.json.
+
+* `circle` boolean in preferences.json will draw red circle in the middle of batch downloaded image. You can set the circle size in preferences.json:
+```
+  "circle": true,
+  "radius": 50,
+  "thickness": 3,
+  "alpha": 0.4
+```
+`radius` is in meter, `thickness` is in pixel. Above value is default value if the size configuration in preferences.json is empty or doesn't exist.
+* The configuration field of this special feature (`size`, `circle`, etc) will not generated when the first program run.
+
 ## Usage
 
 > Please note that downloading map tiles without using the API may violate the map service's terms of use.
@@ -31,7 +49,7 @@ Google Maps satellite imagery will be used by default.
 
 ### Preferences file
 * `"url"` is the URL template that the program will use to download map tiles.
-* `"tile_size"` is the size of a single tile in pixels. The default is 256. 
+* `"tile_size"` is the size of a single tile in pixels. The default is 256.
 * `"channels"` determines how tiles will be decoded as well as the number of channels in the final image. The default is `3`. Use `4` for transparent tiles, such as in roads-only layers.
 * `"dir"` is the directory where your images will be saved. If the directory doesn't exist, it will be created automatically.
 * `"headers"` are the headers that the program will use to make HTTP requests.
@@ -48,7 +66,7 @@ If you encounter any problems with the program, feel free to open an issue.
 ## Tile URL
 Here are some tile URLs that you can use:
 
-* Google maps satellite imagery: `https://mt.google.com/vt/lyrs=s&x={x}&y={y}&z={z}` (default `"url"`). 
+* Google maps satellite imagery: `https://mt.google.com/vt/lyrs=s&x={x}&y={y}&z={z}` (default `"url"`).
 * Other Google Maps tile types: https://stackoverflow.com/questions/23017766/google-maps-tile-url-for-hybrid-maptype-tiles
 * OpenStreetMap: `https://tile.openstreetmap.org/{z}/{x}/{y}.png` or `https://tile.osmand.net/df/{z}/{x}/{y}.png`
 * Esri satellite imagery: `https://services.arcgisonline.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}`
